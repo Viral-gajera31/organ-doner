@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Organ Donor Compatibility Prediction System – AI-powered organ compatibility scoring platform aligned with SDG 3: Good Health and Well-being" />
+    <title>ODC Prediction System</title>
+    <link rel="icon" href="/favicon_sharp.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Disable automatic scroll restoration on reload
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+      // Force scroll to top immediately and on load
+      window.scrollTo(0, 0);
+      window.addEventListener('load', () => window.scrollTo(0, 0));
+
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'bg-dark': '#0a0f1e',
+              'bg-card': '#111827',
+              'bg-card2': '#1a2235',
+              'accent': '#3b82f6',
+              'accent-hover': '#2563eb',
+              'success': '#10b981',
+              'warning': '#f59e0b',
+              'danger': '#ef4444',
+              'text-primary': '#f1f5f9',
+              'text-secondary': '#94a3b8',
+              'border-custom': 'rgba(255,255,255,0.08)',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            borderRadius: {
+              'radius-lg': '20px',
+            }
+          }
+        }
+      }
+    </script>
+    <style type="text/tailwindcss">
+      @layer base {
+        body {
+          @apply bg-bg-dark text-text-primary antialiased;
+        }
+        body::before {
+          @apply fixed inset-0 pointer-events-none -z-10;
+          content: "";
+          background: 
+            radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.12) 0%, transparent 60%),
+            radial-gradient(ellipse at 80% 10%, rgba(16,185,129,0.08) 0%, transparent 50%);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+          @apply w-2;
+        }
+        ::-webkit-scrollbar-track {
+          @apply bg-bg-dark;
+        }
+        ::-webkit-scrollbar-thumb {
+          @apply bg-bg-card2 rounded-full border-2 border-bg-dark hover:bg-accent transition-colors;
+        }
+
+        /* Hide Number Input Arrows */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+          -webkit-appearance: none;
+          @apply m-0;
+        }
+        input[type=number] {
+          -moz-appearance: textfield;
+        }
+      }
+      @layer components {
+        .spinner {
+          @apply w-[18px] h-[18px] border-2 border-white/30 border-t-white rounded-full animate-spin;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
