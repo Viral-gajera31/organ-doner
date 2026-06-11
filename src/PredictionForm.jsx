@@ -59,7 +59,7 @@ const MEDICAL_FIELDS = [
   { id: "smoking_alcohol", label: "Smoking/Alcohol" }
 ];
 
-const InfoTooltip = ({ children, forceShow, widthClass="w-52" }) => (
+const InfoTooltip = ({ children, forceShow, widthClass = "w-52" }) => (
   <div className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 ${widthClass} p-4 bg-bg-card2 border border-border-custom rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] text-[11px] leading-relaxed text-text-secondary transition-all duration-500 pointer-events-none z-50 transform origin-bottom
     ${forceShow
       ? 'opacity-100 scale-100 translate-y-0'
@@ -138,7 +138,7 @@ const BMI_INFO = (
     </div>
     <div className="space-y-2.5">
       <p><strong className="text-text-primary block mb-0.5">Role:</strong> Preliminary indicator for general body condition.</p>
-      
+
       <div>
         <strong className="text-text-primary block mb-1">Classification:</strong>
         <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 bg-bg-dark rounded p-2 border border-border-custom text-[10px]">
@@ -212,7 +212,12 @@ export default function PredictionForm({ onResult }) {
     };
 
     try {
-      const response = await fetch("http://localhost:5000/predict", {
+      const API_URL =
+        import.meta.env.DEV
+          ? "http://localhost:5000"
+          : "https://organ-doner-backend.vercel.app";
+
+      const response = await fetch(`${API_URL}/predict`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
